@@ -47,7 +47,6 @@ public class PaymentController {
         return ResponseEntity.accepted().location(location).body(created);
     }
 
-    // the owner is known only after the payment is loaded
     @PostAuthorize("hasRole('ADMIN') or @access.isOwner(returnObject.body.userId())")
     @GetMapping("/{id}")
     public ResponseEntity<PaymentDto> getById(@PathVariable("id") String id) {
@@ -61,7 +60,6 @@ public class PaymentController {
             @RequestParam(name = "orderId", required = false) Long orderId,
             @RequestParam(name = "status", required = false) PaymentStatus status,
             @PageableDefault(size = 20, sort = "timestamp", direction = Sort.Direction.DESC) Pageable pageable) {
-        // a USER sees only their own payments, whatever userId is in the request
         Long visibleUserId = SecurityUtils.isAdmin() ? userId : SecurityUtils.getCurrentUserId();
         PaymentFilter filter = new PaymentFilter(visibleUserId, orderId, status);
         return ResponseEntity.ok(PageResponse.from(paymentService.getAll(filter, pageable)));

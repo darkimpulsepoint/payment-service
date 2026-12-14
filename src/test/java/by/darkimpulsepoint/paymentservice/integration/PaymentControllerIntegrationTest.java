@@ -160,7 +160,6 @@ class PaymentControllerIntegrationTest extends AbstractIntegrationTest {
         assertThat(Map.copyOf(stored)).containsEntry("order_id", 105L).containsEntry("status", "SUCCESS");
     }
 
-    /** The event is marked as sent, so the background job does not touch the payment. */
     private Payment save(Long userId, Long orderId, PaymentStatus status, String amount, Instant timestamp) {
         Payment payment = new Payment();
         payment.setUserId(userId);

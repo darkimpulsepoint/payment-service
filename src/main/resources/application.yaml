@@ -11,9 +11,7 @@ spring:
       acks: all
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
       properties:
-        # consumers have their own event classes
         "[spring.json.add.type.headers]": false
-        # give up in time, unsent events are sent again by PaymentRecoveryJob
         "[max.block.ms]": 10000
         "[request.timeout.ms]": 10000
         "[delivery.timeout.ms]": 20000
@@ -44,7 +42,6 @@ kafka:
   topics:
     create-payment: ${CREATE_PAYMENT_TOPIC:create-payment}
 
-# an even number means SUCCESS, an odd one FAILED
 random-number:
   url: ${RANDOM_NUMBER_URL:https://www.random.org/integers/?num=1&min=1&max=100&col=1&base=10&format=plain&rnd=new}
   connect-timeout: ${RANDOM_NUMBER_CONNECT_TIMEOUT:5s}

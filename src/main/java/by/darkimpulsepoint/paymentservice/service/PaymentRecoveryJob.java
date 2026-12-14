@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 import java.time.Duration;
 import java.time.Instant;
 
-/** Finishes payments that were interrupted by a restart or by an unavailable random number API or Kafka. */
 @Component
 public class PaymentRecoveryJob {
 
@@ -27,7 +26,6 @@ public class PaymentRecoveryJob {
 
     @Scheduled(fixedDelayString = "${payment.recovery.interval}")
     public void recover() {
-        // younger payments are probably being processed right now
         paymentRepository.findTop100ByEventSentFalseAndTimestampBeforeOrderByTimestamp(Instant.now().minus(minAge))
                 .stream()
                 .map(Payment::getId)

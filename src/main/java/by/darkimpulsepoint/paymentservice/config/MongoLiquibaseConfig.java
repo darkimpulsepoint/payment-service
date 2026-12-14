@@ -17,10 +17,6 @@ import org.springframework.core.io.ResourceLoader;
 
 import java.util.Properties;
 
-/**
- * Runs the changelog on startup. Spring Boot does it only for a JDBC DataSource,
- * which MongoDB does not have, so Liquibase is started here.
- */
 @Configuration
 public class MongoLiquibaseConfig {
 
@@ -29,13 +25,11 @@ public class MongoLiquibaseConfig {
                                            @Value("${liquibase.change-log}") String changeLog,
                                            ResourceLoader resourceLoader) {
         ResourceAccessor resources = new SpringResourceAccessor(resourceLoader);
-        // Liquibase looks for changelog files with the accessor of the current scope
         return () -> Scope.child(Scope.Attr.resourceAccessor, resources, () -> update(uri, changeLog));
     }
 
     private static void update(String uri, String changeLog) throws LiquibaseException {
         Properties properties = new Properties();
-        // without a name the extension looks for its version in its jar, which fails inside the executable jar
         properties.setProperty("appName", "payment-service-liquibase");
         MongoConnection connection = new MongoConnection();
         connection.open(uri, new MongoClientDriver(), properties);

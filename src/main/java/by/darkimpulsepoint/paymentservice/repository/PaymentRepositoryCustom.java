@@ -14,14 +14,8 @@ public interface PaymentRepositoryCustom {
 
     Page<Payment> findAllByFilter(PaymentFilter filter, Pageable pageable);
 
-    /** Sum of successful payments in [from, to), of all users if the user id is null. */
     BigDecimal sumSuccessful(Long userId, Instant from, Instant to);
 
-    /**
-     * Sets the final status if the payment is still PENDING.
-     *
-     * @return the updated payment, or empty if another thread or instance has already completed it
-     */
     Optional<Payment> completePending(String id, PaymentStatus status);
 
     void markEventSent(String id);

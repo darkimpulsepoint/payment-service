@@ -10,7 +10,6 @@ import java.time.Duration;
 @Validated
 @ConfigurationProperties(prefix = "random-number")
 public record RandomNumberProperties(
-        /** Must answer with one integer as plain text. */
         @NotNull
         URI url,
 

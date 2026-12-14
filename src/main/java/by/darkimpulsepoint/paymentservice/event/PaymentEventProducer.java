@@ -16,10 +16,6 @@ public class PaymentEventProducer {
         this.topic = topic;
     }
 
-    /**
-     * Waits for the acknowledgement of the broker, an exception means the event must be sent again.
-     * The key is the order id, so events of one order keep their order.
-     */
     public void send(PaymentEvent event) {
         kafkaTemplate.send(topic, event.orderId().toString(), event).join();
     }

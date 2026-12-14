@@ -30,9 +30,7 @@ public class PaymentService {
     private final PaymentMapper paymentMapper;
     private final PaymentProcessor paymentProcessor;
 
-    /** Saves a PENDING payment, its final status is set in the background. */
     public PaymentDto create(CreatePaymentRequest request, Long userId) {
-        // MongoDB keeps milliseconds, so the answer shows the same time as later reads
         Instant now = Instant.now().truncatedTo(ChronoUnit.MILLIS);
         Payment payment;
         try {
@@ -45,7 +43,6 @@ public class PaymentService {
         try {
             paymentProcessor.processAsync(payment.getId());
         } catch (TaskRejectedException _) {
-            // the payment is already saved, PaymentRecoveryJob will process it
             log.warn("Too many payments in progress, payment {} is postponed", payment.getId());
         }
         return created;

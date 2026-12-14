@@ -11,10 +11,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
-/**
- * Completes a payment: gets the result, saves it and sends CREATE_PAYMENT. Every step can be repeated,
- * so after a failure {@link PaymentRecoveryJob} simply starts the processing again.
- */
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -41,7 +37,6 @@ public class PaymentProcessor {
         }
     }
 
-    /** Returns null if the payment has been completed concurrently: the other side sends the event. */
     private Payment complete(Payment payment) {
         if (payment.getStatus() != PaymentStatus.PENDING) {
             return payment;

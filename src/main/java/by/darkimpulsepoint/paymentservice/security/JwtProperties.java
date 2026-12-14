@@ -7,7 +7,6 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 @ConfigurationProperties(prefix = "security.jwt")
 public record JwtProperties(
-        /** JWKS endpoint of auth-service with the public keys of tokens. */
         @NotBlank
         String jwkSetUri,
 

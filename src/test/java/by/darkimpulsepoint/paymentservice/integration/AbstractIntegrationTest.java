@@ -43,9 +43,7 @@ abstract class AbstractIntegrationTest {
     protected static final KafkaContainer KAFKA = new KafkaContainer(DockerImageName.parse("apache/kafka:4.2.1"));
     private static final MongoDBContainer MONGO = new MongoDBContainer(DockerImageName.parse("mongo:8"));
 
-    /** Plays the random number API. */
     protected static final WireMockServer RANDOM_API = new WireMockServer(wireMockConfig().dynamicPort());
-    /** Plays the JWKS endpoint of auth-service. */
     private static final WireMockServer JWKS = new WireMockServer(wireMockConfig().dynamicPort());
 
     private static final RSAKey SIGNING_KEY = generateKey();
@@ -114,7 +112,6 @@ abstract class AbstractIntegrationTest {
         return token(userId, "USER", "refresh", SIGNING_KEY);
     }
 
-    /** Looks like a valid token, but is signed with a key that auth-service does not have. */
     protected static String forgedAdminToken() {
         return token(null, "ADMIN", "access", generateKey());
     }
