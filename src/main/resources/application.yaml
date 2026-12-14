@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: payment-service
+  config:
+    import: optional:file:.env[.properties]
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/payment_service}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      properties:
+        # consumers have their own event classes
+        "[spring.json.add.type.headers]": false
+        # give up in time, unsent events are sent again by PaymentRecoveryJob
+        "[max.block.ms]": 10000
+        "[request.timeout.ms]": 10000
+        "[delivery.timeout.ms]": 20000
+  data:
+    web:
+      pageable:
+        max-page-size: 100
+  task:
+    execution:
+      pool:
+        queue-capacity: 1000
+      shutdown:
+        await-termination: true
+        await-termination-period: 30s
+
+server:
+  port: ${SERVER_PORT:8083}
+
+liquibase:
+  change-log: classpath:db/changelog/db.changelog-master.yaml
+
+security:
+  jwt:
+    jwk-set-uri: ${JWT_JWK_SET_URI:http://localhost:8081/.well-known/jwks.json}
+    issuer: ${JWT_ISSUER:auth-service}
+
+kafka:
+  topics:
+    create-payment: ${CREATE_PAYMENT_TOPIC:create-payment}
+
+# an even number means SUCCESS, an odd one FAILED
+random-number:
+  url: ${RANDOM_NUMBER_URL:https://www.random.org/integers/?num=1&min=1&max=100&col=1&base=10&format=plain&rnd=new}
+  connect-timeout: ${RANDOM_NUMBER_CONNECT_TIMEOUT:5s}
+  read-timeout: ${RANDOM_NUMBER_READ_TIMEOUT:5s}
+
+payment:
+  recovery:
+    interval: ${PAYMENT_RECOVERY_INTERVAL:30s}
+    min-age: ${PAYMENT_RECOVERY_MIN_AGE:1m}

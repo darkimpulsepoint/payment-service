@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-payments-collection
+      author: payment-service
+      changes:
+        - createCollection:
+            collectionName: payments
+            options: >
+              {
+                "validator": {
+                  "$jsonSchema": {
+                    "bsonType": "object",
+                    "required": ["order_id", "user_id", "status", "timestamp", "payment_amount", "event_sent"],
+                    "properties": {
+                      "order_id": {"bsonType": "long"},
+                      "user_id": {"bsonType": "long"},
+                      "status": {"enum": ["PENDING", "SUCCESS", "FAILED"]},
+                      "timestamp": {"bsonType": "date"},
+                      "payment_amount": {"bsonType": "decimal"},
+                      "event_sent": {"bsonType": "bool"}
+                    }
+                  }
+                }
+              }
